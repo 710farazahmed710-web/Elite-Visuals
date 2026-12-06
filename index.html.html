@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Visuals | Creative Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --black: #080808;
+    --gold: #D4AF37;
+    --light-gold: #F5D77A;
+    --white: #ffffff;
+    --grey: #a5a5a5;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+nav {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(8,8,8,0.94);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 6px;
+    text-align: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 8% 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+    radial-gradient(ellipse at 80% 50%, #49350d55, transparent 55%),
+    linear-gradient(120deg, #080808, #111111, #080808);
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 600px;
+    color: #bdbdbd;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.buttons {
+    display: flex;
+    gap: 18px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 16px 30px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary {
+    background: var(--gold);
+    color: black;
+}
+
+.primary:hover {
+    background: var(--light-gold);
+    transform: translateY(-4px);
+}
+
+.secondary {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.secondary:hover {
+    background: var(--gold);
+    color: black;
+}
+
+section {
+    padding: 110px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading small {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    margin-top: 15px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.about {
+    background: #101010;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    padding: 38px 28px;
+    border: 1px solid #292929;
+    background: linear-gradient(145deg, #151515, #0b0b0b);
+    transition: 0.4s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.service-icon {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.portfolio {
+    background: #101010;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portfolio-item {
+    height: 230px;
+    border: 1px solid #35302a;
+    background: linear-gradient(135deg, #242016, #101010);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.portfolio-item:hover {
+    border-color: var(--gold);
+    transform: scale(1.02);
+}
+
+.portfolio-item h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 18px;
+}
+
+.portfolio-item p {
+    color: #999;
+    font-size: 10px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.why-grid h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.why-grid p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.contact {
+    background:
+    radial-gradient(ellipse at center, #392b1055, transparent 65%),
+    #0c0c0c;
+    text-align: center;
+}
+
+.contact p {
+    color: #aaa;
+    line-height: 2;
+    margin: 20px auto 35px;
+    max-width: 550px;
+    font-size: 13px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 35px 8%;
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@media(max-width: 850px) {
+    .services-grid,
+    .portfolio-grid,
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        padding: 0 5%;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul a {
+        font-size: 9px;
+    }
+
+    .hero {
+        padding-top: 180px;
+    }
+
+    .services-grid,
+    .portfolio-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        ELITE VISUALS
+        <span>CREATIVE STUDIO</span>
+    </div>
+
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#portfolio">PORTFOLIO</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO ELITE VISUALS</div>
+
+        <h1>
+            WE CREATE.<br>
+            WE <span>INSPIRE.</span>
+        </h1>
+
+        <p>
+            Turning creative ideas into extraordinary visuals.
+            From professional video editing and graphic design
+            to photo editing and digital content, we bring
+            imagination to life.
+        </p>
+
+        <div class="buttons">
+            <a href="#portfolio" class="btn primary">EXPLORE OUR WORK</a>
+            <a href="#contact" class="btn secondary">LET'S CONNECT</a>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="section-heading">
+        <small>WHO WE ARE</small>
+        <h2>ABOUT <span>US</span></h2>
+    </div>
+
+    <div class="about-content">
+        <p>
+            Elite Visuals is a creative brand built around
+            imagination, creativity and visual excellence.
+            We believe every idea deserves to look extraordinary.
+
+            Our work covers video editing, photo manipulation,
+            graphic design, digital branding, thumbnails and
+            creative content. Our mission is to transform
+            ordinary concepts into memorable visual experiences.
+        </p>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+    <div class="section-heading">
+        <small>WHAT WE DO</small>
+        <h2>OUR <span>SERVICES</span></h2>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🎬</div>
+            <h3>Video Editing</h3>
+            <p>Professional video editing, cinematic sequences,
+            transitions, effects and engaging content.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📸</div>
+            <h3>Photo Editing</h3>
+            <p>Creative photo manipulation, retouching,
+            colour grading and professional image enhancement.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>Creative designs, posters, banners,
+            social media graphics and visual identities.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🖥️</div>
+            <h3>Thumbnails</h3>
+            <p>Eye-catching thumbnails designed to
+            give digital content a professional appearance.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">✨</div>
+            <h3>Digital Branding</h3>
+            <p>Visual branding, logos, promotional graphics
+            and consistent creative identities.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚀</div>
+            <h3>Content Creation</h3>
+            <p>Creative digital content and visual
+            experiences for creators and businesses.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="portfolio" id="portfolio">
+    <div class="section-heading">
+        <small>OUR CREATIVE WORLD</small>
+        <h2>SELECTED <span>WORK</span></h2>
+    </div>
+
+    <div class="portfolio-grid">
+
+        <div class="portfolio-item">
+            <div>
+                <h3>VIDEO EDITING</h3>
+                <p>CINEMATIC VISUALS</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <div>
+                <h3>PHOTO ART</h3>
+                <p>CREATIVE MANIPULATION</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <div>
+                <h3>GRAPHIC DESIGN</h3>
+                <p>VISUAL COMMUNICATION</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <div>
+                <h3>THUMBNAILS</h3>
+                <p>DIGITAL CONTENT</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <div>
+                <h3>BRANDING</h3>
+                <p>IDENTITY & DESIGN</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <div>
+                <h3>CREATIVE WORK</h3>
+                <p>BEYOND LIMITS</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY US -->
+
+<section>
+    <div class="section-heading">
+        <small>THE ELITE DIFFERENCE</small>
+        <h2>WHY CHOOSE <span>US?</span></h2>
+    </div>
+
+    <div class="why-grid">
+        <div>
+            <h3>Creativity</h3>
+            <p>Fresh ideas and unique visual concepts
+            for every creative project.</p>
+        </div>
+
+        <div>
+            <h3>Quality</h3>
+            <p>Attention to detail and a commitment
+            to professional results.</p>
+        </div>
+
+        <div>
+            <h3>Passion</h3>
+            <p>Every project is an opportunity
+            to create something remarkable.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="section-heading">
+        <small>HAVE A PROJECT IN MIND?</small>
+        <h2>LET'S CREATE <span>TOGETHER</span></h2>
+    </div>
+
+    <p>
+        Have an idea? Need professional editing or
+        creative design? Let's turn your vision into reality.
+    </p>
+
+    <a href="mailto:710farazahmed710@gmail.com.com"
+       class="btn primary">
+       CONTACT ELITE VISUALS
+    </a>
+</section>
+
+<footer>
+    © 2026 <span>ELITE VISUALS</span>.
+    ALL RIGHTS RESERVED.
+    <br><br>
+    CREATIVITY BEYOND LIMITS.
+</footer>
+
+</body>
+</html>
